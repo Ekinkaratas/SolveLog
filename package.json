@@ -1,0 +1,27 @@
+{
+  "name": "leetcode-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "LeetCode problem takip panosu",
+  "main": "server/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "setup": "npm install && npm install --prefix client && npm run init-env && npm run update-problems",
+    "init-env": "node server/init-env.js",
+    "update-problems": "node server/update-problems.js",
+    "server": "node server/server.js",
+    "dev": "concurrently -k -n server,client -c blue,green \"node --watch server/server.js\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run build && node server/server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
